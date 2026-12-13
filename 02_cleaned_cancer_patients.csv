@@ -1,0 +1,25 @@
+install_packages_tidyverse
+"install.packages(""janitor"")"
+"install.packages(""lava"")"
+"install.packages(""caret"")"
+"install.packages(""cluster"")"
+"install.packages(""factoextra"")"
+"install.packages(""pROC"")"
+"install.packages(""corrplot"")"
+library(tidyverse)
+library(janitor)
+library(lava)
+library(caret)
+library(cluster)
+library(factoextra)
+library(pROC)
+library(corrplot)
+"raw_data <- read_csv(""C:\\Users\\LENOVO\\Desktop\\git\\1_setup_and_cleaning\\global_cancer_patients_2015_2024.csv"")"
+df <- raw_data %>% clean_names()
+glimpse(df)
+summary(df)
+"cat(""Before removing duplicates:"", nrow(df), ""\n"")"
+df <- df %>% distinct()
+"cat(""After removing duplicates:"", nrow(df), ""\n"")"
+colSums(is.na(df))
+"saveRDS(df, ""data/df_step1.rds"")"
